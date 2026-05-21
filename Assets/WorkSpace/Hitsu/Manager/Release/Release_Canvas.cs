@@ -54,7 +54,7 @@ public class Release_PlayerResultData
                 oldTime = currentTime;
             }
 
-            timer += Time.deltaTime * 10;
+            timer += Time.deltaTime * 50;
             yield return null;
         }
 

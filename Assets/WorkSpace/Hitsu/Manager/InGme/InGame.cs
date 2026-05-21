@@ -589,10 +589,10 @@ public class InGame : MonoBehaviour
             yield return null;
         }
 
-        hunter_gameSetCutScene.SetActive(false);
-        runner_gameSetCutScene.SetActive(false);
+
         // リザルトシーンへ遷移
         GameManager.Instance.StartCoroutine(GameManager.Instance.ChangeScene(SceneState.Release));
+
 
     }
     /// <summary>
