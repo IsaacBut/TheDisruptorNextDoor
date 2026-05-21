@@ -194,7 +194,7 @@ MonoBehaviour:
   currentGridPos: {x: 0, y: 0}
   originGridPos: {x: 0, y: 0}
   setupDelay: 1
-  setupEffectPrefab: {fileID: 7863835986360569175, guid: 37ca9020d4f4dbf4e9b9644fde4a612e, type: 3}
+  setupEffectPrefab: {fileID: 4231844821125729218, guid: 53dad052128384e418b48ffa23812a4d, type: 3}
   setupEffectBuffer: 1
   previewPrefab: {fileID: 0}
   invalidPreviewPrefab: {fileID: 0}

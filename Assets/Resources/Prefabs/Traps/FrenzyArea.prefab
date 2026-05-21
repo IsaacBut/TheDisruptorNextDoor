@@ -127,6 +127,8 @@ MonoBehaviour:
   dampingValue: 0.3
   durationAfterExit: 3
   activeEffectPrefab: {fileID: 5049548172015518973, guid: 2a4adedf68a0a174e8721f6be5d120ff, type: 3}
+  affectedRunnerEffectPrefab: {fileID: 7966977666046786694, guid: 64032e84697785d4dbc006b362e8f9d4, type: 3}
+  affectedRunnerEffectOffset: {x: 0, y: 0, z: 0}
 --- !u!50 &-8447540963305494116
 Rigidbody2D:
   serializedVersion: 5

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2937852187845940069}
   - component: {fileID: 3226199977971424112}
   m_Layer: 0
-  m_Name: InvisibleArea
+  m_Name: invisibleArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -152,3 +152,5 @@ MonoBehaviour:
   invalidPreviewPrefab: {fileID: 0}
   effectDurationAfterExit: 5
   activeEffectPrefab: {fileID: 7205538488212049035, guid: 690fa0e17c3d79e479c864ae73ba72bf, type: 3}
+  affectedRunnerEffectPrefab: {fileID: 4440430339721569402, guid: bb77e9482a60aa04899e74a1aef9b7ea, type: 3}
+  affectedRunnerEffectOffset: {x: 0, y: 0.25, z: 0}

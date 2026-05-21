@@ -79,6 +79,8 @@ MonoBehaviour:
   invalidPreviewPrefab: {fileID: 0}
   durationAfterExit: 3
   activeEffectPrefab: {fileID: 1519232167554936736, guid: d0ea4977e5ba6344297a563ac4fb105b, type: 3}
+  affectedRunnerEffectPrefab: {fileID: 6844456650628744400, guid: 5567b3a3f29794c4296539a4fbc4a335, type: 3}
+  affectedRunnerEffectOffset: {x: 0, y: 1.25, z: 0}
 --- !u!50 &371328103815066786
 Rigidbody2D:
   serializedVersion: 5

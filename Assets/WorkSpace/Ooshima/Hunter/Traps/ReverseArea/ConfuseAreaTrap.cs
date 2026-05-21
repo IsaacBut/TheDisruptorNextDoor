@@ -11,6 +11,10 @@ public class ConfuseAreaTrap : Trap
     public GameObject activeEffectPrefab; // ★追加：発動時のエフェクト
     private GameObject spawnedEffect;     // ★追加：生成したエフェクトの保持用
 
+    [Header("Affected Runner Effects")]
+    public GameObject affectedRunnerEffectPrefab;
+    public Vector3 affectedRunnerEffectOffset = Vector3.zero;
+
     private List<ReverseAreaEffect> activeEffects = new List<ReverseAreaEffect>();
 
     public override void Init()
@@ -113,11 +117,15 @@ public class ConfuseAreaTrap : Trap
 public class ReverseAreaEffect : MonoBehaviour, IPlayerMovementModifier
 {
     public Runner Runner { get; private set; }
+
     private ConfuseAreaTrap trap;
     private float durationAfterExit;
 
     private bool isExited = false;
     private float exitTimer = 0f;
+
+    private GameObject spawnedEffect;
+    private bool isCleanedUp = false;
 
     public void Init(Runner runner, ConfuseAreaTrap trap, float durationAfterExit)
     {
@@ -126,6 +134,24 @@ public class ReverseAreaEffect : MonoBehaviour, IPlayerMovementModifier
         this.durationAfterExit = durationAfterExit;
 
         runner.AddModifier(this);
+
+        SpawnEffect();
+    }
+
+    private void SpawnEffect()
+    {
+        if (Runner == null) return;
+        if (trap == null) return;
+        if (trap.affectedRunnerEffectPrefab == null) return;
+
+        spawnedEffect = Instantiate(
+            trap.affectedRunnerEffectPrefab,
+            Runner.transform
+        );
+
+        spawnedEffect.transform.localPosition = trap.affectedRunnerEffectOffset;
+        spawnedEffect.transform.localRotation = Quaternion.identity;
+        spawnedEffect.transform.localScale = Vector3.one;
     }
 
     public void NotifyEnter()
@@ -144,49 +170,64 @@ public class ReverseAreaEffect : MonoBehaviour, IPlayerMovementModifier
 
     private void Update()
     {
-        if (isExited)
-        {
-            // 効果が残る時間を指定していない・もしくは過ぎた場合は消滅
-            if (exitTimer <= 0)
-            {
-                RemoveEffect();
-            }
-            else
-            {
-                exitTimer -= Time.deltaTime;
-            }
-        }
-    }
+        if (!isExited) return;
 
-    private void OnDestroy()
-    {
-        RemoveEffect();
+        if (exitTimer <= 0f)
+        {
+            RemoveEffect();
+            return;
+        }
+
+        exitTimer -= Time.deltaTime;
     }
 
     private void RemoveEffect()
     {
-        if (Runner != null)
-        {
-            Runner.RemoveModifier(this);
-        }
-        if (trap != null)
-        {
-            trap.RemoveEffectRecord(this);
-        }
-        
-        if (this != null && gameObject != null)
+        Cleanup();
+
+        if (this != null)
         {
             Destroy(this);
         }
     }
 
-    // --- IPlayerMovementModifier implementation ---
+    private void Cleanup()
+    {
+        if (isCleanedUp) return;
+        isCleanedUp = true;
+
+        if (Runner != null)
+        {
+            Runner.RemoveModifier(this);
+        }
+
+        if (trap != null)
+        {
+            trap.RemoveEffectRecord(this);
+        }
+
+        StopEffectNaturally();
+    }
+
+    private void StopEffectNaturally()
+    {
+        if (spawnedEffect == null) return;
+
+        ParticleSystem[] particleSystems = spawnedEffect.GetComponentsInChildren<ParticleSystem>();
+
+        foreach (var ps in particleSystems)
+        {
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        Cleanup();
+    }
 
     public void ModifyInput(ref Vector2 moveInput, ref bool isJumpPressed)
     {
-        // 左右移動反転
         moveInput.x = -moveInput.x;
-
-        // ジャンプ・しゃがみの反転は廃止されたため、ジャンプはそのまま（普通にジャンプ）とします。
     }
 }

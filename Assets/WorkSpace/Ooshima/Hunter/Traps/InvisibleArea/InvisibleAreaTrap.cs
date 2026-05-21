@@ -16,8 +16,12 @@ public class InvisibleAreaTrap : Trap
     private float _timer = 0f;
 
     [Header("Visual Effects")]
-    public GameObject activeEffectPrefab; // ★追加：発動時のエフェクト
-    private GameObject spawnedEffect;     // ★追加：生成したエフェクトの保持用
+    public GameObject activeEffectPrefab;
+    private GameObject spawnedEffect;
+
+    [Header("Affected Runner Effects")]
+    public GameObject affectedRunnerEffectPrefab;
+    public Vector3 affectedRunnerEffectOffset = Vector3.zero;
 
     // エリア内にいるランナーにアタッチしたModifierを保持しておくためのリスト
     private List<InvisibleEffectModifier> activeModifiers = new List<InvisibleEffectModifier>();
@@ -25,20 +29,25 @@ public class InvisibleAreaTrap : Trap
     public override void Init()
     {
         base.Init();
-        
+
         trapName = TrapName.InvisibleArea;
-        
-        // 当たり判定の設定（幅7、高さ3の長方形）
+
         if (trapCollider is BoxCollider2D boxCol)
         {
             boxCol.isTrigger = true;
+        }
+
+        if (trapCollider != null)
+        {
+            trapCollider.enabled = false;
         }
     }
 
     public override void SetUp()
     {
         base.SetUp();
-        // --- 発動エフェクトの生成 ---
+
+        // エリア本体の発動VFX
         if (activeEffectPrefab != null)
         {
             spawnedEffect = Instantiate(activeEffectPrefab, transform.position, Quaternion.identity);
@@ -48,22 +57,25 @@ public class InvisibleAreaTrap : Trap
     protected override void OnSetupComplete()
     {
         base.OnSetupComplete();
+
         _timer = 0f;
 
-        // トラップ配置システムで無効化されていたコライダーや物理演算を設置完了後に有効化する
-        if (trapCollider != null) trapCollider.enabled = true;
-        if (rb != null) 
+        if (trapCollider != null)
+        {
+            trapCollider.enabled = true;
+        }
+
+        if (rb != null)
         {
             rb.simulated = true;
-            rb.bodyType = RigidbodyType2D.Static; // 空中に固定 (落下させない)
+            rb.bodyType = RigidbodyType2D.Static;
         }
-        
-        // エリアのSpriteなどを変更する（「エリアの色を変えることで効果範囲であることを示唆」）
+
         SpriteRenderer[] renderers = GetComponentsInChildren<SpriteRenderer>();
         foreach (var sr in renderers)
         {
             Color c = sr.color;
-            c.a = 0.5f; // 仮の半透明でエリア表示
+            c.a = 0.5f;
             sr.color = c;
         }
     }
@@ -77,15 +89,21 @@ public class InvisibleAreaTrap : Trap
         {
             if (collision.TryGetComponent<Runner>(out var runner))
             {
-                // RunnerにInvisibleEffectModifierがついているかチェック。なければ付ける
                 InvisibleEffectModifier modifier = runner.GetComponent<InvisibleEffectModifier>();
+
                 if (modifier == null)
                 {
                     modifier = runner.gameObject.AddComponent<InvisibleEffectModifier>();
                 }
-                
+
+                // Runnerに付く不可視化中VFXを渡す
+                modifier.SetVisualEffect(
+                    affectedRunnerEffectPrefab,
+                    affectedRunnerEffectOffset
+                );
+
                 modifier.EnterArea();
-                
+
                 if (!activeModifiers.Contains(modifier))
                 {
                     activeModifiers.Add(modifier);
@@ -103,6 +121,7 @@ public class InvisibleAreaTrap : Trap
             if (collision.TryGetComponent<Runner>(out var runner))
             {
                 InvisibleEffectModifier modifier = runner.GetComponent<InvisibleEffectModifier>();
+
                 if (modifier != null)
                 {
                     modifier.ExitArea(effectDurationAfterExit);
@@ -114,16 +133,35 @@ public class InvisibleAreaTrap : Trap
 
     public override void BrakeTheTrap()
     {
-        // トラップが壊れる際、まだエリアにいるランナーがいれば退出扱いにしてカウントダウンを開始させる
-        foreach (var modifier in activeModifiers)
+        ForceExitAllModifiers();
+
+        // エリア本体のVFXを自然停止
+        ParticleEffectStopper.StopAndDestroyAfterFinished(spawnedEffect);
+        spawnedEffect = null;
+
+        base.BrakeTheTrap();
+    }
+
+    protected override void OnDestroy()
+    {
+        ForceExitAllModifiers();
+
+        ParticleEffectStopper.StopAndDestroyAfterFinished(spawnedEffect);
+        spawnedEffect = null;
+
+        base.OnDestroy();
+    }
+
+    private void ForceExitAllModifiers()
+    {
+        foreach (var modifier in activeModifiers.ToArray())
         {
             if (modifier != null)
             {
                 modifier.ExitArea(effectDurationAfterExit);
             }
         }
-        activeModifiers.Clear();
 
-        base.BrakeTheTrap();
+        activeModifiers.Clear();
     }
 }
