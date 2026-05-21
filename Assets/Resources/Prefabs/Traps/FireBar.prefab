@@ -350,9 +350,9 @@ MonoBehaviour:
   currentGridPos: {x: 0, y: 0}
   originGridPos: {x: 0, y: 0}
   setupDelay: 1
-  setupEffectPrefab: {fileID: 2084822620439361114, guid: 4f3fa46c4e863b749a2d13d4db5e5231, type: 3}
+  setupEffectPrefab: {fileID: 3832991383044273128, guid: b2454fc6647382748bddb8885ec10929, type: 3}
   setupEffectBuffer: 1
-  previewPrefab: {fileID: 0}
+  previewPrefab: {fileID: 4678280346988649409, guid: 32217495f0c151b42a76175d0cf6d33e, type: 3}
   invalidPreviewPrefab: {fileID: 0}
   rotationSpeed: 90
   firePillar: {fileID: 4867268663880548768}

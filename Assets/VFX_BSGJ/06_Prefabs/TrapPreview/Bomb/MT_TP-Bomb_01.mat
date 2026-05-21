@@ -124,7 +124,7 @@ Material:
     - _OcclusionStrength: 1
     - _OutlineEmission: 2
     - _OutlineStep: 0.01
-    - _OutlineWidth: 15
+    - _OutlineWidth: 12.5
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _ReceiveShadows: 1

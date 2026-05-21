@@ -117,7 +117,7 @@ MonoBehaviour:
   setupDelay: 1
   setupEffectPrefab: {fileID: 5163571877924149988, guid: 998ae690ede82e64bae87c631b9271ae, type: 3}
   setupEffectBuffer: 1
-  previewPrefab: {fileID: 0}
+  previewPrefab: {fileID: 7094553684243655255, guid: 69a1b0cbb703fa34eb36ae649fcbbc81, type: 3}
   invalidPreviewPrefab: {fileID: 0}
   prefabToScatter: {fileID: 990054088258917440, guid: e62a1854231fe4c4f97a2500fae3ad1c, type: 3}
   scatterRatio: 1
