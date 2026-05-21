@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7340347085366935528}
   - component: {fileID: 986210895547953656}
   - component: {fileID: 2451785372961784914}
+  - component: {fileID: 5128521629854467646}
   m_Layer: 0
   m_Name: Playersprite
   m_TagString: Untagged
@@ -114,55 +115,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!1 &2583336952698038079
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2602067108665049378}
-  - component: {fileID: 1167630039909335257}
-  m_Layer: 0
-  m_Name: FootEffect
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2602067108665049378
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2583336952698038079}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.07, y: -0.65, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 5980710469542844216}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1167630039909335257
+--- !u!114 &5128521629854467646
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2583336952698038079}
+  m_GameObject: {fileID: 95338263734297702}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c3f6e1a690201784bb83396b0f5a6b19, type: 3}
+  m_Script: {fileID: 11500000, guid: e9bc84bb50fab4e4ba36052015ef8b33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RunnerEffectController
-  footstepPrefab: {fileID: 0}
-  landEffectPrefab: {fileID: 5432214678602542643, guid: 205264017df41954e925779062fdac3f, type: 3}
-  effectOffset: {x: 0, y: 0, z: 0}
-  isAlwaysFootstepOn: 1
-  forceShowFootstep: 0
+  m_EditorClassIdentifier: Assembly-CSharp::RunnerAnimationFunc
+  runner: {fileID: 5424164377914508438}
 --- !u!1 &5558815207289041061
 GameObject:
   m_ObjectHideFlags: 0
@@ -196,7 +161,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2602067108665049378}
   - {fileID: 7340347085366935528}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
