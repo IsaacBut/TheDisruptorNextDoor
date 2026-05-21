@@ -11,7 +11,7 @@ MagicButterfly,Texture/Traps/SR_Butterfly_01,4,"一定時間プレイヤーー�
 当たったら死ぬ",Prefabs/Traps/MagicButterfly
 WindBlast,Texture/Traps/SR_WindBlast_01,4,"進行方向と逆向きに風を吹かせる
 進行の妨げをする",Prefabs/Traps/WindBlast
-BlackHole,Texture/Traps/SR_BlackHole_01,8,近くのプレイヤーを吸い込み倒す,Prefabs/Traps/BlackHole
+BlackHole,Texture/Traps/SR_BlackHole_01,9,近くのプレイヤーを吸い込み倒す,Prefabs/Traps/BlackHole
 FireBar,Texture/Traps/FireBar,5,"火の棒が回転している
 当たると死ぬ",Prefabs/Traps/FireBar
 FrenzyArea,Texture/Traps/SR_Frenzy_01,1,エリアに入ると一定時間、異常パワーアップする,Prefabs/Traps/FrenzyArea

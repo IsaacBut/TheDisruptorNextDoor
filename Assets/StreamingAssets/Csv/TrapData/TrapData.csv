@@ -8,7 +8,7 @@ FallRock,Texture/Traps/SR_FallRock_01,2,Moves up\nand down.\nKills Runner\non co
 PushPad,Texture/Traps/SR_PushPad_01,1,Knocks Runner\nback on contact.,Prefabs/Traps/PushPad,Knocks the Runner backward on contact.
 MagicButterfly,Texture/Traps/SR_Butterfly_01,4,Chases Runner\nafter placement\nuntil it fades.\nKills on contact.,Prefabs/Traps/MagicButterfly,After being placed\nit automatically chases the Runner\nuntil it disappears and Kills the Runner on contact.
 WindBlast,Texture/Traps/SR_WindBlast_01,4,Blows headwind\nagainst Runner.\nSlows progress.,Prefabs/Traps/WindBlast,Blows wind against the Runner’s movement direction.\nSlows their progress.
-BlackHole,Texture/Traps/SR_BlackHole_01,8,Pulls in Runner\nand defeats them.,Prefabs/Traps/BlackHole,Pulls in nearby Runner and defeats them.
+BlackHole,Texture/Traps/SR_BlackHole_01,9,Pulls in Runner\nand defeats them.,Prefabs/Traps/BlackHole,Pulls in nearby Runner and defeats them.
 FireBar,Texture/Traps/FireBar,5,Rotating\nflaming bar.\nKills Runner\non contact.,Prefabs/Traps/FireBar,A flaming bar rotates around.\nKills the Runner on contact.
 FrenzyArea,Texture/Traps/SR_Frenzy_01,1,Enter area\nto gain abnormal\npower-up\nfor limited time.,Prefabs/Traps/FrenzyArea,Enter the area to gain an abnormal power-up for a limited time.
 ConfuseArea,Texture/Traps/SR_Confuse_01,3,Reverses Runner\ncontrols when\nentering area.\nLimited time.,Prefabs/Traps/ConfuseArea,Reverses Runnner  controls for a limited time \nwhen entering the area.
