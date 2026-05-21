@@ -239,8 +239,8 @@ MonoBehaviour:
   isSetup: 0
   currentGridPos: {x: 0, y: 0}
   originGridPos: {x: 0, y: 0}
-  setupDelay: 0
-  setupEffectPrefab: {fileID: 0}
+  setupDelay: 1
+  setupEffectPrefab: {fileID: 5895153588406139728, guid: 4dcab01dfb92bef42a3df6599bfb077f, type: 3}
   setupEffectBuffer: 1
   previewPrefab: {fileID: 0}
   invalidPreviewPrefab: {fileID: 0}
@@ -261,7 +261,7 @@ MonoBehaviour:
   defenseMultiplier: 5
   consumeHpOverTime: 1
   broken: 0
-  breakFXPrefab: {fileID: 0}
+  breakFXPrefab: {fileID: 4065600246874097801, guid: 2f7148c6ad4b0104a8ed34827d6104ba, type: 3}
 --- !u!61 &149052863065255251
 BoxCollider2D:
   m_ObjectHideFlags: 0

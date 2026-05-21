@@ -160,13 +160,29 @@ public class Runner : MonoBehaviour
 
     public void Death(Vector2? hitPos = null)
     {
-        _animator.SetTrigger("Hurt");
+        // すでに死亡中なら何もしない
+        if (currentState == PlayerState.Dead) return;
+
+        // 無敵中なら、アニメーション・エフェクトも含めて何もしない
         if (isInvincible) return;
 
+        // 死亡処理中の多重実行を防ぐ
+        isInvincible = true;
+
+        if (_animator != null)
+        {
+            _animator.SetTrigger("Hurt");
+        }
+
         Vector3 spawnPos = hitPos != null ? (Vector3)hitPos : transform.position;
-        Instantiate(hitFXPrefab, spawnPos, Quaternion.identity);
+
+        if (hitFXPrefab != null)
+        {
+            Instantiate(hitFXPrefab, spawnPos, Quaternion.identity);
+        }
 
         ChangeState(PlayerState.Dead);
+
         _velocity = Vector2.zero;
         activeModifiers.Clear();
     }
@@ -174,7 +190,11 @@ public class Runner : MonoBehaviour
     public void Respawn()
     {
         ChangeState(PlayerState.Normal);
-        _animator.SetTrigger("Respawn");
+
+        if (_animator != null)
+        {
+            _animator.SetTrigger("Respawn");
+        }
 
         if (respawnPoint != null)
         {

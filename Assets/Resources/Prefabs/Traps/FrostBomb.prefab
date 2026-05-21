@@ -123,7 +123,7 @@ MonoBehaviour:
   scatterRatio: 1
   maxScatterCount: 10
   scatterRadius: 4
-  waitForBoom: 1
+  waitForBoom: 0
   explosionEffect: {fileID: 7772825388523857775, guid: ed2adf86dc9972c448fc684f89a19b9d, type: 3}
   effectLingerTime: 1
 --- !u!61 &772987961274791330

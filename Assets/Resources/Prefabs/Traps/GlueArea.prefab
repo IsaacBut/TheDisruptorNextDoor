@@ -102,8 +102,8 @@ MonoBehaviour:
   isSetup: 0
   currentGridPos: {x: 0, y: 0}
   originGridPos: {x: 0, y: 0}
-  setupDelay: 0
-  setupEffectPrefab: {fileID: 0}
+  setupDelay: 1
+  setupEffectPrefab: {fileID: 7863835986360569175, guid: 37ca9020d4f4dbf4e9b9644fde4a612e, type: 3}
   setupEffectBuffer: 1
   previewPrefab: {fileID: 0}
   invalidPreviewPrefab: {fileID: 0}
@@ -124,7 +124,7 @@ MonoBehaviour:
   defenseMultiplier: 1
   consumeHpOverTime: 1
   broken: 0
-  breakFXPrefab: {fileID: 0}
+  breakFXPrefab: {fileID: 4065600246874097801, guid: 2f7148c6ad4b0104a8ed34827d6104ba, type: 3}
 --- !u!50 &419436432499762109
 Rigidbody2D:
   serializedVersion: 5

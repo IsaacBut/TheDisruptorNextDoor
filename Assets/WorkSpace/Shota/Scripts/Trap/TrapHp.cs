@@ -74,7 +74,7 @@ public class TrapHp : MonoBehaviour
 
         if (breakFXPrefab != null)
         {
-            Instantiate(breakFXPrefab, transform.position, Quaternion.identity);
+            Instantiate(breakFXPrefab, transform.position, transform.rotation);
         }
     }
 }

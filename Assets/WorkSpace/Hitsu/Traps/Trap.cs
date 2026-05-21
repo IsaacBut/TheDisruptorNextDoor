@@ -136,7 +136,7 @@ public abstract class Trap : MonoBehaviour
         GameObject spawnedEffect = null;
         if (setupEffectPrefab != null)
         {
-            spawnedEffect = Instantiate(setupEffectPrefab, transform.position, Quaternion.identity);
+            spawnedEffect = Instantiate(setupEffectPrefab, transform.position, transform.rotation);
         }
 
         // 指定時間待機
