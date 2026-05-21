@@ -1061,6 +1061,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GlueArea
       objectReference: {fileID: 0}
+    - target: {fileID: 990054088258917440, guid: e62a1854231fe4c4f97a2500fae3ad1c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1782743808701524565, guid: e62a1854231fe4c4f97a2500fae3ad1c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.5
@@ -2063,6 +2067,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fc6b129ac78ea20418f55de0994d524b, type: 3}
+--- !u!1001 &2232652995307656765
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4231844821125729218, guid: 53dad052128384e418b48ffa23812a4d, type: 3}
+      propertyPath: m_Name
+      value: FX_Spawn-FrostArea_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 7176060283966963259, guid: 53dad052128384e418b48ffa23812a4d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7176060283966963259, guid: 53dad052128384e418b48ffa23812a4d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7176060283966963259, guid: 53dad052128384e418b48ffa23812a4d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7176060283966963259, guid: 53dad052128384e418b48ffa23812a4d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7176060283966963259, guid: 53dad052128384e418b48ffa23812a4d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7176060283966963259, guid: 53dad052128384e418b48ffa23812a4d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7176060283966963259, guid: 53dad052128384e418b48ffa23812a4d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7176060283966963259, guid: 53dad052128384e418b48ffa23812a4d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7176060283966963259, guid: 53dad052128384e418b48ffa23812a4d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7176060283966963259, guid: 53dad052128384e418b48ffa23812a4d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 53dad052128384e418b48ffa23812a4d, type: 3}
 --- !u!1001 &2780660986784690087
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2455,7 +2516,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7863835986360569175, guid: 37ca9020d4f4dbf4e9b9644fde4a612e, type: 3}
       propertyPath: m_Name
-      value: FX_Spawn-Floor_01
+      value: FX_Spawn-GlueArea_01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2893,6 +2954,7 @@ SceneRoots:
   - {fileID: 3576532757113253609}
   - {fileID: 390014296}
   - {fileID: 4403482785327779426}
+  - {fileID: 2232652995307656765}
   - {fileID: 8359660866594042517}
   - {fileID: 5554463291060400650}
   - {fileID: 3311436250310448228}
