@@ -106,28 +106,75 @@ public class ShellTrap : GridMovingTrap
             }
             else
             {
-                // 横方向の壁や他のトラップ検知（StageGridManagerを使用して次のマスをチェック）
-                Vector2Int nextSide = currentGridPos + (direction == 1 ? Vector2Int.right : Vector2Int.left);
-                
-                if (StageGridManager.Instance != null && !StageGridManager.Instance.CanPlaceTrapDataDriven(nextSide))
+                // 1. 物理キャストによる壁・障害物検知
+                bool shouldTurn = IsWallOrTrapInFront();
+
+                // 2. グリッドベースの検知（バックアップ・サポート用）
+                if (!shouldTurn)
                 {
-                    // 次のマスが塞がっている場合、現在マスの境界付近で跳ね返る
-                    Vector3 currentCellCenter = StageGridManager.Instance.GridToWorld(currentGridPos);
+                    Vector2Int nextSide = currentGridPos + (direction == 1 ? Vector2Int.right : Vector2Int.left);
                     
-                    // 現在のセルの中心から進行方向へどれだけ進んでいるかを計算
-                    float distanceFromCenter = (transform.position.x - currentCellCenter.x) * direction;
-                    
-                    // マスの境界（想定0.5f）より少し手前で反転させることで、壁へのめり込みを防ぐ
-                    if (distanceFromCenter > 0.45f)
+                    if (StageGridManager.Instance != null && !StageGridManager.Instance.CanPlaceTrapDataDriven(nextSide))
                     {
-                        direction *= -1; // 進行方向を反転
+                        // 次のマスが塞がっている場合、現在マスの境界付近で跳ね返る
+                        Vector3 currentCellCenter = StageGridManager.Instance.GridToWorld(currentGridPos);
+                        
+                        // 現在のセルの中心から進行方向へどれだけ進んでいるかを計算
+                        float distanceFromCenter = (transform.position.x - currentCellCenter.x) * direction;
+                        
+                        // マスの境界（想定0.5f）より少し手前で反転させることで、壁へのめり込みを防ぐ
+                        if (distanceFromCenter > 0.45f)
+                        {
+                            shouldTurn = true;
+                        }
                     }
                 }
+
+                if (shouldTurn)
+                {
+                    direction *= -1; // 進行方向を反転
+                }
+
                 UpdateFacing();
                 // 左右連続移動
                 transform.position += Vector3.right * direction * moveSpeed * Time.deltaTime;
             }
         }
+    }
+
+    /// <summary>
+    /// 進行方向に壁や他のトラップがあるかどうかを物理キャストで検知する
+    /// </summary>
+    private bool IsWallOrTrapInFront()
+    {
+        if (direction == 0) return false;
+
+        Vector2 origin = (Vector2)transform.position;
+        Vector2 directionVec = direction == 1 ? Vector2.right : Vector2.left;
+        int layerMask = (1 << UseLayerName.platformLayer) | (1 << UseLayerName.trapLayer);
+
+        // キャストの長さ（1マス分強）
+        float castDistance = 1.0f;
+        
+        // 自分自身を除外するために RaycastAll で複数の当たり判定を取得する
+        RaycastHit2D[] hits = Physics2D.RaycastAll(origin, directionVec, castDistance, layerMask);
+
+        foreach (var hit in hits)
+        {
+            // 自分自身（および自身の子オブジェクト）は除外する
+            if (hit.collider == null || hit.collider == trapCollider || hit.transform.IsChildOf(transform))
+            {
+                continue;
+            }
+
+            // 前方の障害物（壁や木箱）までの距離が、めり込み寸前（約0.12f以下）になったら反転
+            if (hit.distance < 0.12f)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private void UpdateFacing()
