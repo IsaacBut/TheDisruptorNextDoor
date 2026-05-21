@@ -27,6 +27,11 @@ public class ShellTrap : GridMovingTrap
     public override void SetUp()
     {
         base.SetUp();
+    }
+
+    protected override void OnSetupComplete()
+    {
+        base.OnSetupComplete();
         
         gameObject.layer = UseLayerName.trapLayer;
         if (gameObject.transform.childCount > 0)
