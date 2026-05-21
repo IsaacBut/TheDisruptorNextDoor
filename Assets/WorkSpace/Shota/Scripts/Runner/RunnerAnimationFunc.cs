@@ -19,6 +19,11 @@ public class RunnerAnimationFunc : MonoBehaviour
         runner.SpawnDustEffect();
     }
 
+    public void StartRespawnFX()
+    {
+        runner.StartSpawnEffect();
+    }
+
 
     public void ChangeState(Runner.PlayerState state)
     {
