@@ -141,7 +141,6 @@ public class WindTrap : TiggerTrap
         if (activeEffectPrefab != null)
         {
             spawnedEffect = Instantiate(activeEffectPrefab, transform.position, Quaternion.identity);
-            spawnedEffect.transform.SetParent(this.transform);
         }
 
         while (true)

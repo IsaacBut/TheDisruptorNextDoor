@@ -208,7 +208,7 @@ MonoBehaviour:
   setupDelay: 0
   setupEffectPrefab: {fileID: 0}
   setupEffectBuffer: 1
-  previewPrefab: {fileID: 0}
+  previewPrefab: {fileID: 4443236211063469781, guid: 7d3bcf11dd0d57741af54e6daa584c72, type: 3}
   invalidPreviewPrefab: {fileID: 0}
   windForce: -15
   groundResistanceMultiplier: 2.25
