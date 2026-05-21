@@ -104,7 +104,7 @@ public class Runner : MonoBehaviour
     {
         _controller = GetComponent<CharacterController2D>();
         _inputDevice = GameManager.inputDevice;
-        _animator = GetComponent<Animator>();
+        _animator = GetComponentInChildren<Animator>();
 
         activeModifiers.Clear();
 
