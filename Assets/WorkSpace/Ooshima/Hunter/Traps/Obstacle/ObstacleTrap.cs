@@ -122,6 +122,7 @@ public class ObstacleTrap : GridMovingTrap
             childHp.hp = rootHp.hp;
             childHp.defenseMultiplier = rootHp.defenseMultiplier;
             childHp.consumeHpOverTime = rootHp.consumeHpOverTime;
+            childHp.breakFXPrefab = rootHp.breakFXPrefab;
             
             // ルートの TrapHp は不要（またはあっても良いが、重複を避けるため削除）
             Destroy(rootHp);

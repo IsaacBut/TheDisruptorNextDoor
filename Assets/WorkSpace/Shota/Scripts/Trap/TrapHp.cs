@@ -13,7 +13,7 @@ public class TrapHp : MonoBehaviour
 
     [SerializeField] bool broken = false;
 
-    [SerializeField] GameObject breakFXPrefab;
+    public GameObject breakFXPrefab;
 
     private Trap _trap;
 
@@ -63,6 +63,12 @@ public class TrapHp : MonoBehaviour
     public void Break()
     {
         broken = true;
+
+        if (breakFXPrefab != null)
+        {
+            Instantiate(breakFXPrefab, transform.position, transform.rotation);
+        }
+
         if (_trap != null)
         {
             _trap.BrakeTheTrap();
@@ -70,11 +76,6 @@ public class TrapHp : MonoBehaviour
         else
         {
             Destroy(gameObject);
-        }
-
-        if (breakFXPrefab != null)
-        {
-            Instantiate(breakFXPrefab, transform.position, transform.rotation);
         }
     }
 }

@@ -111,7 +111,7 @@ MonoBehaviour:
   defenseMultiplier: 1
   consumeHpOverTime: 0
   broken: 0
-  breakFXPrefab: {fileID: 0}
+  breakFXPrefab: {fileID: 3620316103736197507, guid: c71406a3de900c04fa41c8cf25b7698d, type: 3}
 --- !u!114 &6055702476643456034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -176,7 +176,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.8888889, y: 0.8888889}
+    oldSize: {x: 1.1428572, y: 1.1428572}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
