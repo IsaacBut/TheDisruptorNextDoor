@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -212,6 +212,7 @@ public class Runner : MonoBehaviour
         activeModifiers.Clear();
 
         StartRespawnInvincible();
+        StartSpawnEffect();
     }
 
     void StartRespawnInvincible()

@@ -141,7 +141,7 @@ public class TrapRing : MonoBehaviour
         get
         {
             // 選択番号が範囲外の場合はNoneを返す
-            if (choseTrap<0|| choseTrap> ringTraps.Count)return TrapName.None;
+            if (choseTrap<0|| choseTrap>= ringTraps.Count)return TrapName.None;
 
             return ringTraps[choseTrap].trap;
         }
@@ -159,51 +159,70 @@ public class TrapRing : MonoBehaviour
     /// ・スティック入力から罠選択を行う
     /// ・入力方向を8方向に変換し、スティックを離した時に選択を確定する
     /// </summary>
-    /// <param name="input">スティック入力値</param>
     public void ControllerChoose(Vector2 input)
     {
-        // スティックを離した時に選択を確定
-        if (input.magnitude < 0.1f && isInputActive)
+        // スティックが中央付近なら入力解除
+        if (input.magnitude < 0.3f)
         {
-            // 前回と違う方向かつ有効範囲内の場合
-            if (choseTrap != lastDir && lastDir >= 0 && lastDir < ringTraps.Count)
-            {
-                choseTrap = lastDir;                                                // 選択中番号を更新
-                UIUpdate();                                                         // UI更新
-                HunterConTrollerPad.Instance.CreateTrap(ringTraps[choseTrap].trap); // 選択した罠の設置処理を開始
-            }
-            else
-            {
-                UIUpdate(-1);                                                       // 無効選択時は選択表示を解除
-            }
-
-            isInputActive = false;                                                  // 入力状態をリセット
+            isInputActive = false;
             lastDir = -1;
-            joyStick.transform.localPosition = Vector3.back;                        // スティック表示位置を初期位置へ戻す
+
+            // ジョイスティック表示だけ戻す
+            joyStick.transform.localPosition = Vector3.back;
+
+            // 選択中の青いUIは維持する
+            UIUpdate();
 
             return;
         }
 
-        // スティックが十分倒された場合
-        if (input.magnitude > 0.9f)
+        // ある程度倒していない場合は、選択処理しない
+        if (input.magnitude < 0.9f)
         {
-            isInputActive = true;
-
-            Vector2 inputLocal = Quaternion.Inverse(transform.rotation) * input;    // リングの回転を考慮してローカル入力へ変換
-            float angle = Mathf.Atan2(inputLocal.x, inputLocal.y) * Mathf.Rad2Deg;  // 入力方向の角度を取得
-            if (angle < 0) angle += 360;                                            // 角度を0～360度に補正
-            int targetNumber = Mathf.RoundToInt(angle / 45f) % 8;                   // 角度を8方向の番号に変換
-            joyStick.transform.localPosition = new Vector3(                         // スティック表示位置を更新
-                Mathf.Sin(targetNumber * 45f * Mathf.Deg2Rad) * 5,
-                Mathf.Cos(targetNumber * 45f * Mathf.Deg2Rad) * 5, -1);
-
-            // 選択方向が変わった時のみUI更新
-            if (targetNumber != lastDir)                    
-            {
-                lastDir = targetNumber;
-                UIUpdate(lastDir);
-            }
+            return;
         }
+
+        isInputActive = true;
+
+        Vector2 inputLocal = Quaternion.Inverse(transform.rotation) * input;
+
+        float angle = Mathf.Atan2(inputLocal.x, inputLocal.y) * Mathf.Rad2Deg;
+        if (angle < 0) angle += 360;
+
+        int targetNumber = Mathf.RoundToInt(angle / 45f) % 8;
+
+        if (targetNumber < 0 || targetNumber >= ringTraps.Count)
+        {
+            return;
+        }
+
+        // 同じ方向なら再確定しない
+        if (targetNumber == lastDir)
+        {
+            return;
+        }
+
+        lastDir = targetNumber;
+
+        joyStick.transform.localPosition = new Vector3(
+            Mathf.Sin(targetNumber * 45f * Mathf.Deg2Rad) * 5,
+            Mathf.Cos(targetNumber * 45f * Mathf.Deg2Rad) * 5,
+            -1
+        );
+
+        // Noneのスロットなら、青い選択状態にはしない
+        if (ringTraps[targetNumber].trap == TrapName.None)
+        {
+            return;
+        }
+
+        choseTrap = targetNumber;
+
+        // 青い選択状態に更新
+        UIUpdate();
+
+        // スティックを倒した瞬間・方向を変えた瞬間に確定
+        HunterConTrollerPad.Instance.CreateTrap(ringTraps[choseTrap].trap);
     }
 
     /// <summary>

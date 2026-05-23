@@ -67,7 +67,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 2.5, y: 0}
+  m_Offset: {x: 1.75, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -77,7 +77,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 4, y: 0.75}
+  m_Size: {x: 2.5, y: 0.5}
   m_EdgeRadius: 0
 --- !u!1 &5949413999301922178
 GameObject:
@@ -105,8 +105,8 @@ Transform:
   m_GameObject: {fileID: 5949413999301922178}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.18431693, w: 0.9828669}
-  m_LocalPosition: {x: 2.47, y: 0.09, z: 0}
-  m_LocalScale: {x: 3.4909327, y: 3.5020642, z: 1}
+  m_LocalPosition: {x: 1.711, y: 0.013, z: 0}
+  m_LocalScale: {x: 2.278078, y: 2.0895765, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4867268663880548768}
@@ -219,7 +219,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a28eaf68e6482148aee42bbfa7e1e88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapHp
-  hp: 10
+  hp: 8
   defenseMultiplier: 1
   consumeHpOverTime: 1
   broken: 0

@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -50,11 +50,12 @@ public class HunterConTrollerPad : MonoBehaviour
     /// <summary> 使用可能コスト最大値 </summary>
     private int maxCostCanUse => 20 + (5 * InGame.Instance.passCheckPoint);
     /// <summary> コスト回復量 </summary>
-    private int costRecovery => 1 + InGame.Instance.passCheckPoint;
+    private int costRecovery => 1;
     /// <summary> 現在使用可能なコスト </summary>
     public int nowCostCanUse { get; private set; }
     /// <summary> コスト回復までの時間 </summary>
-    private const float recoverCountDown = 3;
+    private const float defaultRecoverCountDown = 3;
+    private float recoverCountDown => defaultRecoverCountDown / (1f + InGame.Instance.passCheckPoint * 0.5f);
     /// <summary> 現在の回復タイマー </summary>
     private float recoverTimer = 0;
 
@@ -195,6 +196,7 @@ public class HunterConTrollerPad : MonoBehaviour
     #region Put Trap
     /// <summary> 現在選択中の罠オブジェクト </summary>
     private GameObject choseTrap;
+    private TrapName currentPreviewTrapName = TrapName.None;
     /// <summary> 罠設置Coroutine </summary>
     private Coroutine createTrap;
     /// <summary> カーソル位置をグリッドへスナップしたワールド座標 </summary>
@@ -241,60 +243,78 @@ public class HunterConTrollerPad : MonoBehaviour
     /// </summary>
     private IEnumerator PuttingTrap(TrapName trapName)
     {
-        // TrapRing未設定チェック
         if (trapRings == null)
         {
             Debug.LogError("TrapRing is Null");
             yield break;
         }
-        // 無効な罠チェック
-        if (trapName == TrapName.None || TarpObject(trapName) == null) yield break;
 
-        while (true)
+        if (trapName == TrapName.None || TarpObject(trapName) == null)
         {
-            // 罠説明UI更新
-            TrapIntroduce(trapName);
-            // 罠生成
-            choseTrap = Instantiate(TarpObject(trapName), cursorPos, TarpObject(trapName).transform.rotation);
-            // TrapPlacer取得
+            createTrap = null;
+            currentPreviewTrapName = TrapName.None;
+            yield break;
+        }
+
+        TrapIntroduce(trapName);
+
+        while (currentPreviewTrapName == trapName)
+        {
+            // プレビューを1個だけ生成
+            choseTrap = Instantiate(
+                TarpObject(trapName),
+                cursorPos,
+                TarpObject(trapName).transform.rotation
+            );
+
             GetTrapPlacer(trapName, choseTrap, out TrapPlacer placer);
 
-            while (true)
+            // このプレビューが設置されるまで待つ
+            while (choseTrap != null && placer != null)
             {
-                if (placer != null)
-                {
-                    placer.UpdatePreviewPosition(cursorPos);
+                placer.UpdatePreviewPosition(cursorPos);
 
-                    // 設置可能判定
-                    bool canPlacePreview = placer.ValidatePlacement() && nowCostCanUse >= GameManager.allTrap[trapName].cost;
-                    // プレビュー色更新
-                    placer.UpdatePreviewColor(canPlacePreview);
-                    if (inputData.wasPutPressedThisFrame && canPlacePreview)
-                    {
-                        break;
-                    }
+                bool canPlacePreview =
+                    placer.ValidatePlacement() &&
+                    nowCostCanUse >= GameManager.allTrap[trapName].cost;
+
+                placer.UpdatePreviewColor(canPlacePreview);
+
+                if (inputData.wasPutPressedThisFrame && canPlacePreview)
+                {
+                    break;
                 }
-                // 設置・入力検知
+
                 yield return null;
             }
 
+            // 選択変更・Rejectなどで消された場合
+            if (choseTrap == null || placer == null)
+            {
+                yield break;
+            }
+
+            // 設置確定
             placer.RestoreVisuals();
             placer.enabled = false;
 
-            UseCost(trapName);                              // コスト消費
-            Trap trap = choseTrap.GetComponent<Trap>();     // Trap初期化
+            UseCost(trapName);
+
+            Trap trap = choseTrap.GetComponent<Trap>();
             trap.Init();
             trap.SetUp();
 
-            InGame.Instance.AddTrap(choseTrap);             // 生成した罠をリストに登録する
+            InGame.Instance.AddTrap(choseTrap);
 
-            // 現在の設置情報をリセット
-            createTrap = null;
+            // 設置済みの罠は管理対象から外す
+            // Destroyしない。ステージ上に残す。
             choseTrap = null;
 
+            // 次のフレームで新しいプレビューを出す
             yield return null;
         }
 
+        createTrap = null;
     }
 
     /// <summary>
@@ -302,18 +322,26 @@ public class HunterConTrollerPad : MonoBehaviour
     /// </summary>
     private void Reject()
     {
-        // Coroutine停止
         if (createTrap != null)
         {
             StopCoroutine(createTrap);
             createTrap = null;
         }
-        // プレビュー罠削除
+
         if (choseTrap != null)
         {
+            TrapPlacer placer = choseTrap.GetComponent<TrapPlacer>();
+            if (placer != null)
+            {
+                placer.RestoreVisuals();
+                placer.enabled = false;
+            }
+
             Destroy(choseTrap);
             choseTrap = null;
         }
+
+        currentPreviewTrapName = TrapName.None;
     }
 
     /// <summary>
@@ -321,9 +349,21 @@ public class HunterConTrollerPad : MonoBehaviour
     /// </summary>
     public void CreateTrap(TrapName trapName)
     {
-        // 現在の Trap 設置処理をキャンセル
+        if (trapName == TrapName.None) return;
+        if (TarpObject(trapName) == null) return;
+
+        // 同じ罠を選び直しただけなら作り直さない
+        if (currentPreviewTrapName == trapName && choseTrap != null)
+        {
+            return;
+        }
+
+        // 前のプレビューを必ず削除
         Reject();
-        // Trap 設置 Coroutine を開始
+
+        currentPreviewTrapName = trapName;
+
+        // 新しいプレビュー生成処理を開始
         createTrap = StartCoroutine(PuttingTrap(trapName));
     }
 
