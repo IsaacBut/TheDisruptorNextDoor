@@ -325,8 +325,8 @@ public class WriteData : MonoBehaviour
         csvData[DataCell.player01_runRecord.row, DataCell.player01_runRecord.col] = player01Data.passDistance.ToString("F2");
         csvData[DataCell.player01_timeRecord.row, DataCell.player01_timeRecord.col] = player01Data.passTime.ToString("F2");
 
-        csvData[DataCell.player02_runRecord.row, DataCell.player02_runRecord.col] = player01Data.passDistance.ToString("F2");
-        csvData[DataCell.player02_timeRecord.row, DataCell.player02_timeRecord.col] = player01Data.passTime.ToString("F2");
+        csvData[DataCell.player02_runRecord.row, DataCell.player02_runRecord.col] = player02Data.passDistance.ToString("F2");
+        csvData[DataCell.player02_timeRecord.row, DataCell.player02_timeRecord.col] = player02Data.passTime.ToString("F2");
 
         SaveCSV(csvData);
 
