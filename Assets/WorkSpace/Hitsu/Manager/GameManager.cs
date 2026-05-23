@@ -256,7 +256,7 @@ public class GameManager : MonoBehaviour
     /// <summary>
     /// Trap CSV パス
     /// </summary>
-    private const string csvPath = "Csv/TrapData/TrapData";
+    private const string csvPath = "Csv/TrapData/TrapData_JapaneseVer";
 
     /// <summary>
     /// CSV 読み込みデータ
