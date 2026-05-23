@@ -182,9 +182,9 @@ public class HunterConTrollerPad : MonoBehaviour
     /// </summary>
     private void TrapIntroduce(TrapName trap)
     {
-        string trapName = $"Trap Name : {trap.ToString()}\n";                               // 罠名
-        string cost = $"Need Cost : {GameManager.allTrap[trap].cost}\n";                    // 必要コスト
-        string introduce = $"Introduce : {GameManager.allTrap[trap].inGame_information}";   // 罠説明
+        string trapName = $"罠の名 : {trap.ToString()}\n";                                 // 罠名
+        string cost = $"必要コスト : {GameManager.allTrap[trap].cost}\n";                    // 必要コスト
+        string introduce = $"説明 : {GameManager.allTrap[trap].inGame_information}";      // 罠説明
 
         trap_Introduce.text = trapName + cost + introduce;                                  // UIへ反映
 
